@@ -21,4 +21,10 @@ Abra o endereço exibido pelo Vite. Use `npm run build` para gerar o build ou `n
 - `calculadora-imc/src/App.jsx`: formulário e lógica do componente.
 - `calculadora-imc/package.json`: dependências e scripts.
 
-Demonstração exclusivamente educacional de programação, não destinada a diagnóstico ou orientação de saúde. A validação de entradas e dos limites do cálculo precisa de revisão antes de qualquer uso real.
+Demonstração exclusivamente educacional de programação, não destinada a diagnóstico ou orientação de saúde. As entradas positivas e a rejeição de valores inválidos foram testadas; o exercício não é indicado para uso clínico.
+
+## Validação
+A aplicação principal valida valores finitos positivos de altura e peso e rejeita divisão por zero. No diretório calculadora-imc, rode npm ci, npm run test, npm run lint e npm run build. A fórmula é uma demonstração matemática de programação, sem diagnóstico ou recomendações de saúde.
+
+## Revisão local — 22/12/2026
+Instalação limpa, testes de cálculo, lint, build e execução em navegador passaram.

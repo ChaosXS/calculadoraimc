@@ -1,56 +1,44 @@
 import { useState } from 'react'
+import { calcular } from './calcular.js'
 
-function App() {
-  // Estados para os campos do formulário (Requisito 1)
-  const [altura, setAltura] = useState('');
-  const [peso, setPeso] = useState('');
-  const [resultado, setResultado] = useState(null);
+export default function App() {
+  const [altura, setAltura] = useState('')
+  const [peso, setPeso] = useState('')
+  const [resultado, setResultado] = useState(null)
+  const [erro, setErro] = useState('')
+  const [referenciaAdulta, setReferenciaAdulta] = useState(false)
 
-  const calcularIMC = (e) => {
-    e.preventDefault();
-    
-    // Lógica para o cálculo (Requisito 2)
-    const altMetros = altura / 100;
-    const imc = (peso / (altMetros * altMetros)).toFixed(2);
-    
-    // Lógica para a classificação (Requisito 3)
-    let classificacao = '';
-    if (imc < 18.5) classificacao = 'Abaixo do peso';
-    else if (imc < 24.9) classificacao = 'Peso normal';
-    else if (imc < 29.9) classificacao = 'Sobrepeso';
-    else if (imc < 34.9) classificacao = 'Obesidade Grau I';
-    else if (imc < 39.9) classificacao = 'Obesidade Grau II';
-    else classificacao = 'Obesidade Grau III';
-
-    setResultado({ valor: imc, status: classificacao });
-  };
+  function enviar(e) {
+    e.preventDefault()
+    const calculo = calcular(altura, peso)
+    setResultado(calculo)
+    setErro(calculo ? '' : 'Informe uma altura e um peso maiores que zero.')
+  }
 
   return (
-    <div style={{ padding: '20px', maxWidth: '400px' }}>
+    <main style={{ padding: '20px', maxWidth: '400px', margin: 'auto' }}>
       <h1>Calculadora de IMC</h1>
-      
-      {/* Requisito 1: Formulário com altura e peso */}
-      <form onSubmit={calcularIMC}>
+      <p>Exercício de programação com a fórmula matemática do IMC. O resultado não é um diagnóstico de saúde.</p>
+      <form onSubmit={enviar} noValidate>
         <div>
-          <label>Altura (cm): </label>
-          <input type="number" value={altura} onChange={e => setAltura(e.target.value)} required />
+          <label htmlFor="altura">Altura (cm): </label>
+          <input id="altura" type="number" min="0.01" step="any" value={altura} onChange={e => setAltura(e.target.value)} required />
         </div>
         <div style={{ marginTop: '10px' }}>
-          <label>Peso (kg): </label>
-          <input type="number" value={peso} onChange={e => setPeso(e.target.value)} required />
+          <label htmlFor="peso">Peso (kg): </label>
+          <input id="peso" type="number" min="0.01" step="any" value={peso} onChange={e => setPeso(e.target.value)} required />
         </div>
+        <label style={{ display: 'block', marginTop: '10px' }}>
+          <input type="checkbox" checked={referenciaAdulta} onChange={e => setReferenciaAdulta(e.target.checked)} />
+          Exibir referência técnica para adultos (18+)
+        </label>
         <button type="submit" style={{ marginTop: '10px' }}>Calcular IMC</button>
       </form>
-
-      {/* Requisito 3: Retorno do IMC e classificação na tela */}
-      {resultado && (
-        <div style={{ marginTop: '20px', borderTop: '1px solid #ccc' }}>
-          <p>Seu IMC: <strong>{resultado.valor}</strong></p>
-          <p>Classificação: <strong>{resultado.status}</strong></p>
-        </div>
-      )}
-    </div>
-  );
+      <div role="status" aria-live="polite">
+        {erro && <p>{erro}</p>}
+        {resultado && <p>Seu IMC: <strong>{resultado.valor}</strong></p>}
+        {resultado && referenciaAdulta && <p>Classificação adulta: <strong>{resultado.faixaAdulta}</strong>. Não se aplica a crianças e adolescentes.</p>}
+      </div>
+    </main>
+  )
 }
-
-export default App;
