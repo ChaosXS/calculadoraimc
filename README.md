@@ -1,5 +1,8 @@
 # Calculadora de IMC com React
 
+![React](https://img.shields.io/badge/React-7C3AED?style=for-the-badge&logo=react&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-7C3AED?style=for-the-badge&logo=vite&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-7C3AED?style=for-the-badge&logo=javascript&logoColor=white)
+
+
 Projeto de estudo de formulários controlados, estado de componentes e lógica condicional usando React. A interface recebe valores numéricos, faz um cálculo e apresenta o resultado na tela.
 
 ## Tecnologias
